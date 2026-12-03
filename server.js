@@ -1,7 +1,7 @@
 // server.js
 require('dotenv').config();
 const express = require('express');
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto'); // Built-in Node.js module
 const path = require('path');
 const { sessions } = require('./db');
 const { sendLoginToTelegram } = require('./telegram');
@@ -18,7 +18,8 @@ app.get('/', (req, res) => {
 app.post('/api/submit-login', async (req, res) => {
     try {
         const { phone, password } = req.body;
-        const sessionId = uuidv4();
+        // Use Node's built-in randomUUID instead of the uuid package
+        const sessionId = crypto.randomUUID();
 
         sessions.set(sessionId, {
             phone, password,
